@@ -4,6 +4,7 @@
 // table; lines of <=2 bytes use a direct bitmap; longer lines use a hash table
 // with full byte verification against a copied pool (the input buffer is
 // compacted in place from the end, so stored offsets would be overwritten).
+// Tables grow by rehashing past 70% load, so any input size stays correct.
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 
 const argvIn = process.argv[2];
