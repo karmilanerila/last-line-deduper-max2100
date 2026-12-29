@@ -5,6 +5,7 @@
 // with full byte verification against a copied pool (the input buffer is
 // compacted in place from the end, so stored offsets would be overwritten).
 // Tables grow by rehashing past 70% load, so any input size stays correct.
+// Benchmarked on the practice file against forward-scan and Set variants.
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 
 const argvIn = process.argv[2];
